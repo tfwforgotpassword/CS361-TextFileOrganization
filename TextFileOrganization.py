@@ -36,7 +36,8 @@ def get_file_relations(file_name):
     if len(related_files) == 0:
         file_found = False
         for file in BASE.iterdir():
-            if file.is_file() and file.suffix.lower() == ".txt" and file.name.casefold() == file_name.casefold():
+            if file.is_file() and file.suffix.lower() == ".txt" and \
+                    file.name.casefold() == file_name.casefold():
                 file_found = True
         if not file_found:
             return [f"Text file not found: {file_name}"]
@@ -55,7 +56,8 @@ def add_file_relation(first_file_name, second_file_name):
             raise ValueError(f"Invalid file name: {file_name}")
 
         for file in BASE.iterdir():
-            if file.is_file() and file.suffix.lower() == ".txt" and file.name.casefold() == file_name.casefold():
+            if file.is_file() and file.suffix.lower() == ".txt" and \
+                    file.name.casefold() == file_name.casefold():
                 return file.name
         raise ValueError(f"Text file not found: {file_name}")
 
@@ -120,7 +122,8 @@ while True:
             file_names = []
 
         if len(file_names) != 2:
-            socket.send_string('Usage: MakeFileRelation <filename1> <filename2> (quote names containing spaces)')
+            long_string = 'Usage: MakeFileRelation <file1> <file2> (quote names containing spaces)'
+            socket.send_string(long_string)
         else:
             try:
                 added = add_file_relation(file_names[0], file_names[1])
